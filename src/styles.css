@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-brand: #2a5a9e;
+  --color-brand-secondary: #2a5a9e;
+  --color-brand-foreground: #ffffff;
+  --color-accent-warm: #3dabdd;
+  --color-paper: #f8f9fa;
+  --color-ink: #111827;
+  --color-navy: #1a1d5c;
+
+  --color-zinc-50: #f8f9fa;
+  --color-zinc-100: #f1f5f9;
+  --color-zinc-200: #dbe3ed;
+  --color-zinc-300: #cbd5e1;
+  --color-zinc-400: #94a3b8;
+  --color-zinc-500: #64748b;
+  --color-zinc-600: #475569;
+  --color-zinc-700: #334155;
+  --color-zinc-800: #1e293b;
+  --color-zinc-900: #111827;
+  --color-zinc-950: #1a1d5c;
+}
+
+html {
+  scrollbar-color: var(--color-brand) var(--color-paper);
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-paper);
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid var(--color-paper);
+  border-radius: 999px;
+  background: var(--color-brand);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+:root {
+  --radius: 0.625rem;
+  --background: #f8f9fa;
+  --foreground: #111827;
+  --card: #ffffff;
+  --card-foreground: #111827;
+  --popover: #ffffff;
+  --popover-foreground: #111827;
+  --primary: #2a5a9e;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #111827;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --accent: #3dabdd;
+  --accent-foreground: #1a1d5c;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: #ffffff;
+  --border: rgba(42, 90, 158, 0.16);
+  --input: rgba(42, 90, 158, 0.2);
+  --ring: #3dabdd;
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  html {
+    scroll-padding-top: 8rem;
+  }
+}
+
+@layer utilities {
+  .site-gutter {
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .site-gutter {
+      padding-inline: 48px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-gutter {
+      padding-inline: 100px;
+    }
+  }
+
+  @keyframes hero-text-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(22px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero-reveal {
+    animation: hero-text-reveal 720ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-reveal-delay-1 {
+    animation-delay: 90ms;
+  }
+
+  .hero-reveal-delay-2 {
+    animation-delay: 180ms;
+  }
+
+  .hero-reveal-delay-3 {
+    animation-delay: 270ms;
+  }
+
+  .hero-reveal-delay-4 {
+    animation-delay: 360ms;
+  }
+
+  .scroll-reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 600ms ease var(--reveal-delay, 0ms),
+      transform 600ms ease var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+  }
+
+  .scroll-reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+    will-change: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-reveal,
+    .scroll-reveal,
+    .scroll-reveal.is-revealed {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      animation: none;
+    }
+  }
+}
